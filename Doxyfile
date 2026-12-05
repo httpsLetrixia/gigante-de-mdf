@@ -1,0 +1,78 @@
+# Doxyfile - Gigante de MDF
+# Somente as opcoes que diferem do padrao. Gere com:  doxygen Doxyfile
+
+#---------------------------------------------------------------------------
+# Projeto
+#---------------------------------------------------------------------------
+PROJECT_NAME           = "Gigante de MDF"
+PROJECT_NUMBER         = 1.0
+PROJECT_BRIEF          = "Robô de combate a laser com ATmega328P - Programação de Hardware 2026 (Unisanta)"
+OUTPUT_DIRECTORY       = docs/doxygen
+OUTPUT_LANGUAGE        = Brazilian
+INPUT_ENCODING         = UTF-8
+
+#---------------------------------------------------------------------------
+# Linguagem e extracao
+#---------------------------------------------------------------------------
+OPTIMIZE_OUTPUT_FOR_C  = YES
+MARKDOWN_SUPPORT       = YES
+TOC_INCLUDE_HEADINGS   = 3
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+SORT_MEMBER_DOCS       = NO
+TYPEDEF_HIDES_STRUCT   = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = YES
+
+#---------------------------------------------------------------------------
+# Entradas
+#---------------------------------------------------------------------------
+INPUT                  = README.md \
+                         robo/firmware/src \
+                         controle/firmware
+FILE_PATTERNS          = *.c *.h *.ino *.md
+EXTENSION_MAPPING      = ino=C++
+RECURSIVE              = YES
+EXCLUDE                = docs/doxygen
+USE_MDFILE_AS_MAINPAGE = README.md
+IMAGE_PATH             = docs/img
+
+#---------------------------------------------------------------------------
+# Pre-processador
+# ISR(vetor) vira uma funcao com o nome do vetor, para que cada
+# interrupcao apareca separada na documentacao.
+#---------------------------------------------------------------------------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = __AVR_ATmega328P__ \
+                         F_CPU=16000000UL \
+                         "ISR(vector)=void vector(void)" \
+                         "ATOMIC_BLOCK(x)="
+
+#---------------------------------------------------------------------------
+# Navegacao do codigo-fonte
+#---------------------------------------------------------------------------
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+#---------------------------------------------------------------------------
+# Saida
+#---------------------------------------------------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_TREEVIEW      = YES
+HTML_COLORSTYLE        = LIGHT
+GENERATE_LATEX         = NO
+
+#---------------------------------------------------------------------------
+# Grafos (requer Graphviz)
+#---------------------------------------------------------------------------
+HAVE_DOT               = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
